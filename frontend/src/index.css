@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", system-ui, sans-serif;
+  color-scheme: dark;
+  background: #04060d;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Forme de la carte (écusson) */
+.carte-forme {
+  clip-path: polygon(0% 7%, 6% 7%, 12% 0%, 88% 0%, 94% 7%, 100% 7%, 100% 90%, 62% 100%, 38% 100%, 0% 90%);
+}
+
+/* Reflet holographique qui suit la souris */
+.carte-scene { --mx: 50%; --my: 30%; --reflet: 0; }
+.carte-reflet {
+  pointer-events: none;
+  opacity: calc(0.35 + var(--reflet) * 0.45);
+  mix-blend-mode: overlay;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 45%),
+    linear-gradient(115deg, transparent 30%, rgba(255, 236, 170, 0.35) 48%, transparent 60%);
+  transition: opacity 0.3s;
+}
+
+/* Texte doré */
+.texte-or {
+  background: linear-gradient(180deg, #fff4c8 0%, #f0c75e 45%, #b8862f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(240, 199, 94, 0.35));
+}
+
+.bouton-or {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.8rem; border-radius: 9999px;
+  font-size: 1.1rem; font-weight: 700; letter-spacing: 0.03em; color: #1a1205;
+  background: linear-gradient(180deg, #fbe7a6, #d4a84a 55%, #b8862f);
+  box-shadow: 0 10px 30px -8px rgba(212, 168, 74, 0.7);
+  transition: transform 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+}
+.bouton-or:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -8px rgba(212, 168, 74, 0.9); }
+
+.bouton-contour {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.3rem; border-radius: 9999px;
+  border: 1px solid rgba(240, 199, 94, 0.5); color: #fbe7a6;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.bouton-contour:hover { background: rgba(240, 199, 94, 0.12); }
+
+/* Apparition de la valeur au-dessus de la carte */
+.apparition { animation: apparition 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(24px) scale(0.85); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apparition { animation: none; }
+}
